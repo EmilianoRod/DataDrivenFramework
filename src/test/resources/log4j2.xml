@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+    <!-- Base directory for logs -->
+    <Properties>
+        <Property name="LOG_DIR">
+            /Users/test/Desktop/DataDrivenFramework/src/test/resources/logs
+        </Property>
+    </Properties>
+
+    <Appenders>
+        <!-- Root logger → Selenium.log -->
+        <RollingFile
+                name="SeleniumLog"
+                fileName="${LOG_DIR}/Selenium.log"
+                filePattern="${LOG_DIR}/Selenium-%d{yyyy-MM-dd}-%i.log.gz">
+
+            <PatternLayout pattern="%d{HH:mm:ss.SSS} %-5p %c{1}:%L - %m%n"/>
+
+            <Policies>
+                <!-- Rotate at ~5 MB -->
+                <SizeBasedTriggeringPolicy size="5 MB"/>
+            </Policies>
+            <!-- Keep 1 backup -->
+            <DefaultRolloverStrategy max="1"/>
+        </RollingFile>
+
+        <!-- devpinoyLogger → Application.log -->
+        <RollingFile
+                name="AppLog"
+                fileName="${LOG_DIR}/Application.log"
+                filePattern="${LOG_DIR}/Application-%d{yyyy-MM-dd}-%i.log.gz">
+
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %c %m%n"/>
+
+            <Policies>
+                <SizeBasedTriggeringPolicy size="5 MB"/>
+            </Policies>
+            <!-- Keep 3 backups -->
+            <DefaultRolloverStrategy max="3"/>
+        </RollingFile>
+    </Appenders>
+
+    <Loggers>
+        <!-- Your “devpinoyLogger” equivalent -->
+        <Logger name="devpinoyLogger" level="debug" additivity="false">
+            <AppenderRef ref="AppLog"/>
+        </Logger>
+
+        <!-- Root logger (everything else) -->
+        <Root level="debug">
+            <AppenderRef ref="SeleniumLog"/>
+        </Root>
+    </Loggers>
+</Configuration>

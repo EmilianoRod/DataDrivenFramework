@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <theme>dark</theme>
+    <encoding>utf-8</encoding>
+    <protocol>http</protocol>
+    <timelineEnabled>true</timelineEnabled>
+
+    <documentTitle>Automation Execution Report</documentTitle>
+    <reportName>UI Automation – Regression Suite</reportName>
+    <timeStampFormat>yyyy-MM-dd HH:mm:ss</timeStampFormat>
+
+    <spark>
+        <viewOrder>dashboard,test,category,exception,author,device,log</viewOrder>
+    </spark>
+</configuration>
