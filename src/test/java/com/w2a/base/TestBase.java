@@ -51,6 +51,7 @@ public class TestBase {
     public static ExcelReader excelReader = new ExcelReader("/Users/emilianorodriguez/Desktop/DataDrivenFramework/src/test/resources/excel/testdata.xlsx");
     public static WebDriverWait wait;
     public static final ExtentReports reports;
+    public static String browser;
 
     static {
         try {
@@ -59,6 +60,9 @@ public class TestBase {
             throw new RuntimeException(e);
         }
     }
+
+
+
 
 
     public TestBase() throws IOException {
@@ -92,6 +96,13 @@ public class TestBase {
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
+
+            if( (System.getenv("browser").equalsIgnoreCase("chrome") && (System.getenv("browser") != null))){
+                browser = "chrome";
+            }else{
+                browser = System.getenv("browser");
+            }
+            config.setProperty("browser", browser);
 
             if(config.getProperty("browser").equalsIgnoreCase("chrome")){
                 driver = new ChromeDriver();
