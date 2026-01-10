@@ -1,54 +1,54 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Configuration status="WARN">
-    <!-- Base directory for logs -->
     <Properties>
-        <Property name="LOG_DIR">
-            /Users/test/Desktop/DataDrivenFramework/src/test/resources/logs
-        </Property>
+        <Property name="LOG_DIR">${sys:user.dir}/target/logs</Property>
     </Properties>
 
     <Appenders>
-        <!-- Root logger → Selenium.log -->
-        <RollingFile
-                name="SeleniumLog"
-                fileName="${LOG_DIR}/Selenium.log"
-                filePattern="${LOG_DIR}/Selenium-%d{yyyy-MM-dd}-%i.log.gz">
+        <Console name="Console" target="SYSTEM_OUT">
+            <PatternLayout pattern="%d{HH:mm:ss.SSS} %-5p %c{1} - %m%n"/>
+        </Console>
 
-            <PatternLayout pattern="%d{HH:mm:ss.SSS} %-5p %c{1}:%L - %m%n"/>
-
+        <RollingFile name="SeleniumLog"
+                     fileName="${LOG_DIR}/Selenium.log"
+                     filePattern="${LOG_DIR}/Selenium-%d{yyyy-MM-dd}-%i.log.gz">
+            <PatternLayout pattern="%d{HH:mm:ss.SSS} %-5p %c{1} - %m%n"/>
             <Policies>
-                <!-- Rotate at ~5 MB -->
                 <SizeBasedTriggeringPolicy size="5 MB"/>
             </Policies>
-            <!-- Keep 1 backup -->
             <DefaultRolloverStrategy max="1"/>
         </RollingFile>
 
-        <!-- devpinoyLogger → Application.log -->
-        <RollingFile
-                name="AppLog"
-                fileName="${LOG_DIR}/Application.log"
-                filePattern="${LOG_DIR}/Application-%d{yyyy-MM-dd}-%i.log.gz">
-
-            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %c %m%n"/>
-
+        <RollingFile name="AppLog"
+                     fileName="${LOG_DIR}/Application.log"
+                     filePattern="${LOG_DIR}/Application-%d{yyyy-MM-dd}-%i.log.gz">
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c - %m%n"/>
             <Policies>
                 <SizeBasedTriggeringPolicy size="5 MB"/>
             </Policies>
-            <!-- Keep 3 backups -->
             <DefaultRolloverStrategy max="3"/>
         </RollingFile>
     </Appenders>
 
     <Loggers>
-        <!-- Your “devpinoyLogger” equivalent -->
-        <Logger name="devpinoyLogger" level="debug" additivity="false">
+
+        <!-- Your app logger -->
+        <Logger name="devpinoyLogger" level="info" additivity="false">
             <AppenderRef ref="AppLog"/>
+            <AppenderRef ref="Console"/>
         </Logger>
 
-        <!-- Root logger (everything else) -->
-        <Root level="debug">
+        <!-- Silence noisy libs -->
+        <Logger name="org.openqa.selenium" level="warn" additivity="false">
             <AppenderRef ref="SeleniumLog"/>
+        </Logger>
+        <Logger name="org.apache" level="warn"/>
+        <Logger name="freemarker" level="warn"/>
+
+        <!-- Default -->
+        <Root level="info">
+            <AppenderRef ref="Console"/>
         </Root>
+
     </Loggers>
 </Configuration>

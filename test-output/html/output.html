@@ -15,12 +15,20 @@
   </p>
 
   <div id="log">
-                  <br/>Verification failed: expected [abc] but found [xzy]<br/>
-                        <a target='_blank' href='screenshots/loginAsBankManager_VF_1766778533332_20154630439765.png'>Screenshot</a><br/>
-                        <a target='_blank' href='screenshots/loginAsBankManager_VF_1766778533332_20154630439765.png'><img src='screenshots/loginAsBankManager_VF_1766778533332_20154630439765.png' style='max-width:200px; border:1px solid #ddd;'/></a><br/>
-                        Click to see screenshot<br/>
-                        <a target='_blank' href='screenshots/loginAsBankManager_FAIL_1766778538154_20159452829511.png'>Screenshot</a><br/>
-                        <a target='_blank' href='screenshots/loginAsBankManager_FAIL_1766778538154_20159452829511.png'><img src='screenshots/loginAsBankManager_FAIL_1766778538154_20159452829511.png' style='max-width:200px; border:1px solid #ddd;'/></a><br/>
+                  Login successful, add customer button found
+                        ❌ Test FAILED: openAccountTest
+                        Reason: org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {"method":"xpath","selector":"customerInput_XPATH"}
+  (Session info: chrome=143.0.7499.193)
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception
+Build info: version: '4.38.0', revision: '6b412e825c*'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '26.2', java.version: '21.0.9'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [98a3eabf8562f1b28ff024d5f93ac8d3, findElement {using=xpath, value=customerInput_XPATH}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 143.0.7499.193, chrome: {chromedriverVersion: 143.0.7499.192 (be2c1f4fd45..., userDataDir: /var/folders/99/t77ml1z51y7...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:49904}, goog:processID: 3011, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: mac, proxy: Proxy(), se:cdp: ws://localhost:49904/devtoo..., se:cdpVersion: 143.0.7499.193, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 98a3eabf8562f1b28ff024d5f93ac8d3
+                        <a target='_blank' href='screenshots/openAccountTest_1768056743781.png'>Screenshot</a>
+                        <br/>
+                        <a target='_blank' href='screenshots/openAccountTest_1768056743781.png'><img src='screenshots/openAccountTest_1768056743781.png' height='300'/></a>
             </div>
 
 </body>

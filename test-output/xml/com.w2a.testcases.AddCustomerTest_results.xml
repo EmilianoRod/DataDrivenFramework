@@ -1,24 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="LoginTest"
+<testsuite name="Add Customer Test"
            tests="4"
            failures="0"
            errors="0"
-           skipped="4"
-           time="0.003">
+           skipped="0"
+           time="9.014">
   <properties />
   
-            <testcase name="AddCustomerTest" time="0.0" classname="com.w2a.testcases.AddCustomerTest">
-          <skipped />
-    </testcase>
-            <testcase name="AddCustomerTest" time="0.0" classname="com.w2a.testcases.AddCustomerTest">
-          <skipped />
-    </testcase>
-            <testcase name="AddCustomerTest" time="0.0" classname="com.w2a.testcases.AddCustomerTest">
-          <skipped />
-    </testcase>
-            <testcase name="AddCustomerTest" time="0.0" classname="com.w2a.testcases.AddCustomerTest">
-          <skipped />
-    </testcase>
   
-  
+            <testcase name="addCustomerTest" time="2.122" classname="com.w2a.testcases.AddCustomerTest" />
+                <testcase name="addCustomerTest" time="2.624" classname="com.w2a.testcases.AddCustomerTest" />
+                <testcase name="addCustomerTest" time="2.142" classname="com.w2a.testcases.AddCustomerTest" />
+                <testcase name="addCustomerTest" time="2.126" classname="com.w2a.testcases.AddCustomerTest" />
+      
 </testsuite>
