@@ -6,6 +6,7 @@ import org.openqa.selenium.Alert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.testng.Assert;
+import org.testng.SkipException;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
@@ -22,7 +23,7 @@ public class AddCustomerTest extends TestBase {
     public void addCustomerTest(Hashtable<String,String> data) throws Exception {
 
         if(!data.get("runmode").equalsIgnoreCase("Y")){
-            throw new Exception("Skipping test as a Run Mode is NO: " + data.get("firstname") + " " + data.get("lastname"));
+            throw new SkipException("Skipping test as a Run Mode is NO: " + data.get("firstname") + " " + data.get("lastname"));
         }
 
         System.out.println("DATA = " + data);
